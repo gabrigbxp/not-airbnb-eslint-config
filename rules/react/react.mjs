@@ -1,5 +1,5 @@
 import stylistic from '@stylistic/eslint-plugin';
-import eslintPluginReact from 'eslint-plugin-react';
+import eslintPluginReact from '@ysknsid25/eslint-plugin-react';
 import baseStyleRules from '../javascript/style.mjs';
 import getRuleName from '../../utils/name.mjs';
 
@@ -12,7 +12,7 @@ export default {
         react: eslintPluginReact,
     },
     settings: {
-        'import/resolver': {
+        'import-x/resolver': {
             node: {
                 extensions: ['.js', '.jsx', '.json']
             }
@@ -172,7 +172,7 @@ export default {
         'react/jsx-indent': 'off',
         'react/jsx-no-target-blank': ['error', { enforceDynamicLinks: 'always' }],
         'react/jsx-filename-extension': ['warn', {
-            extensions: ['.tsx']
+            extensions: ['.jsx', '.tsx']
         }],
         'react/jsx-no-comment-textnodes': 'error',
         'react/no-render-return-value': 'error',

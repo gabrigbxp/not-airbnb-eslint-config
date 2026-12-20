@@ -1,4 +1,4 @@
-import eslintPluginImport from 'eslint-plugin-import';
+import eslintPluginImport from 'eslint-plugin-import-x';
 import getRuleName from '../../utils/name.mjs';
 
 export default {
@@ -7,20 +7,20 @@ export default {
     'import': eslintPluginImport,
   },
   settings: {
-    'import/resolver': {
+    'import-x/resolver': {
       typescript: {},
       node: {
         extensions: ['.mjs', '.js', '.json']
       }
     },
-    'import/extensions': [
+    'import-x/extensions': [
       '.js',
       '.mjs',
       '.jsx',
     ],
-    'import/core-modules': [
+    'import-x/core-modules': [
     ],
-    'import/ignore': [
+    'import-x/ignore': [
       'node_modules',
       '\\.(coffee|scss|css|less|hbs|svg|json)$',
     ],

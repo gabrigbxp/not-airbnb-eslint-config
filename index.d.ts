@@ -3,6 +3,8 @@ import type { Linter } from 'eslint';
 declare const config: Linter.Config[];
 export default config;
 
+export declare const basic: Linter.Config[];
+
 export declare const bestPractices: Linter.Config;
 export declare const errors: Linter.Config;
 export declare const node: Linter.Config;

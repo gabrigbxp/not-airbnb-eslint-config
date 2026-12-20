@@ -1,10 +1,10 @@
-import eslintPluginReact from 'eslint-plugin-jsx-a11y';
+import jsxA11y from 'eslint-plugin-jsx-a11y-x';
 import getRuleName from '../../utils/name.mjs';
 
 export default {
     name: getRuleName(import.meta.url),
     plugins: {
-        'jsx-a11y': eslintPluginReact,
+        'jsx-a11y': jsxA11y,
     },
     rules: {
         'jsx-a11y/alt-text': ['error', {
@@ -113,9 +113,6 @@ export default {
         'jsx-a11y/role-supports-aria-props': 'error',
         'jsx-a11y/scope': 'error',
         'jsx-a11y/tabindex-no-positive': 'error',
-        // ----------------------------------------------------
-        // Rules that no longer exist in eslint-plugin-jsx-a11y
-        // ----------------------------------------------------
         'jsx-a11y/anchor-ambiguous-text': 'off',
         'jsx-a11y/no-aria-hidden-on-focusable': 'off',
         'jsx-a11y/prefer-tag-over-role': 'off',

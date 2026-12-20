@@ -3,14 +3,27 @@ import prettier from "eslint-config-prettier/flat";
 import tseslint from "typescript-eslint";
 import rules from "./rules/index.mjs";
 
+const typescriptFiles = ["**/*.{ts,tsx,mts,cts}"];
+
 export const basic = [
   {
     name: "eslint/configs/recommended",
     ...eslintjs.configs.recommended,
   },
-  ...tseslint.configs.recommendedTypeChecked,
+  {
+    name: "javascript/jsx",
+    files: ["**/*.jsx"],
+    languageOptions: {
+      parserOptions: { ecmaFeatures: { jsx: true } },
+    },
+  },
+  ...tseslint.configs.recommendedTypeChecked.map((config) => ({
+    ...config,
+    files: typescriptFiles,
+  })),
   {
     name: "parser",
+    files: typescriptFiles,
     languageOptions: {
       parserOptions: {
         projectService: true,

@@ -17,18 +17,40 @@ This package extends and updates [Airbnb's JavaScript style guide](https://githu
 - 📘 **TypeScript** support out of the box
 - ⚛️ **React** rules with hooks and a11y
 - 💅 **Prettier** integration (no conflicts!)
-- 🎯 **Zero config** - works immediately
 - 🔧 **Customizable** - extend or override any rule
-- 📦 **All dependencies included** - no peer dependency headaches
 
 ## 📋 Requirements
 
-| Package | Version |
-|---------|---------|
-| Node.js | ≥ 18.18.0 *(≥ 20.19.0 for ESLint 10)* |
-| ESLint | 9.x or 10.x |
-| [eslint-import-resolver-typescript](https://github.com/import-js/eslint-import-resolver-typescript) | ≥ 3.0.0 |
-| Prettier | ≥ 3.0.0 *(optional)* |
+| Package | Supported versions |
+|---------|--------------------|
+| Node.js | 22.13+ on the 22.x line, or 24+ |
+| ESLint | 9.15+ on the 9.x line, or 10.x |
+| [eslint-import-resolver-typescript](https://github.com/import-js/eslint-import-resolver-typescript) | 3.6.3+ on the 3.x line, or 4.2.4+ on the 4.x line |
+| Prettier | 3.x (optional) |
+
+ESLint 9.15 introduced [rule defaults](https://eslint.org/blog/2024/11/eslint-v9.15.0-released/) used by the accessibility plugin. The React plugin requires Node.js 22 or later.
+
+## Upgrading from 1.x
+
+Version 2 keeps the same entry points and rule IDs, including `import/*`, `react/*` and `jsx-a11y/*`. It uses `eslint-plugin-import-x`, `@ysknsid25/eslint-plugin-react` and `eslint-plugin-jsx-a11y-x` to support both ESLint majors.
+
+- Remove direct dependencies on `eslint-plugin-import`, `eslint-plugin-react` and `eslint-plugin-jsx-a11y` if this config was their only consumer. Registering another plugin under the same name can cause a duplicate plugin error.
+- Rename the `import/` prefix in custom settings to `import-x/` (for example, `import-x/resolver`) and the `jsx-a11y` setting to `jsx-a11y-x`. Keep rule IDs unchanged.
+- JavaScript and JSX work without a TypeScript project. Include TypeScript files in a `tsconfig.json` for type-aware linting. The config provides the parser and project service.
+
+### TypeScript 7 projects using npm
+
+The application can use TypeScript 7 while `typescript-eslint` 8 uses the TypeScript 6 API. Add this override to the consuming project's `package.json` so the linter's helpers resolve the same compiler as the parser.
+
+```json
+{
+  "overrides": {
+    "not-airbnb-eslint-config": {
+      "typescript": "~6.0.3"
+    }
+  }
+}
+```
 
 ## 🎯 Project Compatibility
 
@@ -61,8 +83,10 @@ Works with additional configuration:
 ### 1. Install the package
 
 ```bash
-npm install --save-dev not-airbnb-eslint-config eslint@^9.0.0 eslint-import-resolver-typescript
+npm install --save-dev not-airbnb-eslint-config eslint@10 eslint-import-resolver-typescript@4
 ```
+
+For ESLint 9 projects, use `eslint@^9.15.0` in the install command.
 
 ### 2. Create ESLint config
 
@@ -79,8 +103,8 @@ export { default } from "not-airbnb-eslint-config";
 ```json
 {
   "scripts": {
-    "lint": "eslint . --ext .ts,.tsx",
-    "lint:fix": "eslint . --fix --ext .ts,.tsx"
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   }
 }
 ```
@@ -125,6 +149,7 @@ Import only what you need:
 
 ```js
 import {
+  basic,
   bestPractices,
   errors,
   react,
@@ -133,6 +158,7 @@ import {
 } from "not-airbnb-eslint-config";
 
 export default [
+  ...basic,
   bestPractices,
   errors,
   react,
@@ -279,6 +305,7 @@ All available rule sets you can import individually:
 
 | Export | Description |
 |--------|-------------|
+| `basic` | Base configurations for JavaScript, JSX, TypeScript and Prettier (spread into the config array) |
 | `bestPractices` | JavaScript best practices |
 | `errors` | Error detection rules |
 | `es6` | ES6+ features |

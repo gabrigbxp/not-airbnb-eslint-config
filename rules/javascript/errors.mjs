@@ -55,7 +55,6 @@ export default {
     'no-useless-backreference': 'error',
     'require-atomic-updates': 'off',
     'use-isnan': 'error',
-    'valid-jsdoc': 'off',
     'valid-typeof': ['error', { requireStringLiterals: true }],
   }
 };

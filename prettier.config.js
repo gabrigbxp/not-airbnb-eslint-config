@@ -10,5 +10,5 @@ export default {
     endOfLine: 'lf',
     quoteProps: 'as-needed',
     jsxSingleQuote: false,
-    jsxBracketSameLine: false,
+    bracketSameLine: false,
 }
